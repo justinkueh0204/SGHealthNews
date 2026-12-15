@@ -154,27 +154,41 @@ message = f'{excerpt} \n {link}'
 print(message)
 
 # Dependencies:
-# pip install requests
-# pip install python-telegram-bot
+# pip install -r requirements.txt
 from typing import Final
 import requests
 
-TOKEN: Final = "YOUR_TELEGRAM_BOT_TOKEN"
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
+TOKEN: Final = os.getenv("TELEGRAM_BOT_TOKEN", "")
 BOT_USERNAME: Final = "@SGHealthNewsBot"
-BASE_URL: Final = "https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/"
-BOT_CHECK: Final = "https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/getUpdates"
-CHANNEL_ID: Final = "YOUR_TELEGRAM_CHANNEL_ID"
+CHANNEL_ID: Final = os.getenv("TELEGRAM_CHANNEL_ID", "")
+
+if not TOKEN or not CHANNEL_ID:
+    raise ValueError(
+        "Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHANNEL_ID environment variable. "
+        "Copy .env.example to .env and fill in your credentials."
+    )
+
+BASE_URL: Final = f"https://api.telegram.org/bot{TOKEN}/"
+BOT_CHECK: Final = f"{BASE_URL}getUpdates"
 
 print(message)
-send_message = f'https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage?chat_id=YOUR_TELEGRAM_CHANNEL_ID&text={message}'
 
 today = date.today()
 now = datetime.now()
 print("Today's datetime:", now)
 dt_string = now.strftime("%d/%m/%Y %H:%M:%S")
 
-# print(send_message)
-resp = requests.get(send_message)
+resp = requests.post(
+    f"{BASE_URL}sendMessage",
+    data={"chat_id": CHANNEL_ID, "text": message},
+    timeout=30,
+)
 if resp.ok:
     cur.execute("UPDATE article_table \
                 SET date_circulated = (?) \

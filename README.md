@@ -13,21 +13,23 @@ Table of Contents
 4. Telegram Integration
 
 ===
-1. Dependencies
+1. Dependencies & Configuration
 requests
 python-telegram-bot
-Install the dependencies using the following:
+python-dotenv
 
-bash
-Copy code
-pip install requests
-pip install python-telegram-bot
+Install the dependencies using:
+```bash
+pip install -r requirements.txt
+```
+
+Configure credentials by copying `.env.example` to `.env` and filling in your own `NEWSCATCHER_API_KEY`, `TELEGRAM_BOT_TOKEN`, and `TELEGRAM_CHANNEL_ID`. `.env` is listed in `.gitignore` so secrets are never committed.
 
 2. How It Works
 Fetching News Data:
 
 - The code uses the Newscatcher API to fetch health-related news articles within Singapore.
-- The API key is stored in a separate file named apikey.py for security reasons, and is called when I am calling the API.
+- API keys and Telegram bot credentials are loaded from environment variables (via `.env`), keeping secrets out of the source code.
 - The fetched data is then formatted and saved in three different files: apioutput.txt, formattedapioutput.txt, and apioutput.json.
 - While apioutput.json is the main folder used for this project, I experimented with other formats for future reference so that I can eventually expand SGHealthNews to other web sources (whether via web scraping or via APIs).
 

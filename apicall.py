@@ -1,15 +1,30 @@
+import os
 import requests
 import json
 import sqlite3
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # ToDo
 # Run a cron job
 
-# Call API OR webscrape
-from apikey import api
+# Load API key from environment variable (or local gitignored apikey.py fallback)
+api = os.getenv("NEWSCATCHER_API_KEY")
+if not api:
+    try:
+        from apikey import api
+    except ImportError as exc:
+        raise ValueError(
+            "Missing NEWSCATCHER_API_KEY environment variable. "
+            "Copy .env.example to .env and fill in your API key."
+        ) from exc
 
-#Setting API key, see apikey.py
-headers = {'x-api-key':'{}'.format(api),}
+# Setting API key
+headers = {'x-api-key': api}
 # printf('{headers}')
 # Set parameters
 params = {

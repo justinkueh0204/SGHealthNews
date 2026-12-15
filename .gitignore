@@ -1,0 +1,17 @@
+# Environment & secrets (never commit these)
+.env
+.env.*
+!.env.example
+apikey.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
